@@ -8,13 +8,16 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:      #0a0e17;
-      --surface: #111827;
-      --border:  #1f2937;
-      --text:    #f3f4f6;
-      --muted:   #6b7280;
-      --accent:  #3b82f6;
-      --accent2: #34d399;
+      --bg:       #07080f;
+      --surface:  #0e0f1a;
+      --surface2: #13141f;
+      --border:   #1e1f35;
+      --text:     #f1f0ff;
+      --muted:    #6b6a8a;
+      --accent:   #8b5cf6;
+      --accent2:  #a78bfa;
+      --glow:     rgba(139, 92, 246, 0.15);
+      --glow2:    rgba(139, 92, 246, 0.06);
     }
 
     html { scroll-behavior: smooth; }
@@ -24,231 +27,404 @@
       color: var(--text);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       line-height: 1.6;
+      overflow-x: hidden;
     }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 
     /* ── Nav ── */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       display: flex; justify-content: space-between; align-items: center;
-      padding: 1.1rem 2.5rem;
-      background: rgba(10, 14, 23, 0.85);
-      backdrop-filter: blur(12px);
+      padding: 1.1rem 3rem;
+      background: rgba(7, 8, 15, 0.8);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
     .nav-name {
-      font-weight: 700; font-size: 1rem;
+      font-weight: 700; font-size: 0.95rem;
       color: var(--text); text-decoration: none;
       letter-spacing: -0.02em;
     }
-    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-name span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
     .nav-links a {
       color: var(--muted); text-decoration: none;
-      font-size: 0.875rem; transition: color 0.2s;
+      font-size: 0.85rem; transition: color 0.2s;
     }
     .nav-links a:hover { color: var(--text); }
 
-    /* ── Sections ── */
-    section { padding: 5rem 0; }
-    .container { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+    /* ── Grid background ── */
+    .grid-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%,
+                  black 40%, transparent 100%);
+      opacity: 0.4;
+    }
+
+    /* ── Glow orb ── */
+    .glow-orb {
+      position: absolute; z-index: 0;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .orb-1 {
+      width: 600px; height: 400px;
+      background: radial-gradient(circle, rgba(139,92,246,0.18) 0%,
+                  transparent 70%);
+      top: -100px; left: 50%;
+      transform: translateX(-50%);
+    }
+    .orb-2 {
+      width: 400px; height: 300px;
+      background: radial-gradient(circle, rgba(167,139,250,0.10) 0%,
+                  transparent 70%);
+      top: 200px; right: -100px;
+    }
 
     /* ── Hero ── */
     #hero {
+      position: relative;
       min-height: 100vh;
       display: flex; align-items: center;
-      padding-top: 5rem;
+      padding-top: 5rem; overflow: hidden;
     }
-    .hero-label {
-      font-size: 0.8rem; font-weight: 600;
-      letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 1.2rem;
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: 860px; margin: 0 auto;
+      padding: 0 2rem; text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.35rem 1rem; border-radius: 999px;
+      background: rgba(139,92,246,0.12);
+      border: 1px solid rgba(139,92,246,0.3);
+      font-size: 0.75rem; font-weight: 600;
+      color: var(--accent2); letter-spacing: 0.05em;
+      text-transform: uppercase; margin-bottom: 2rem;
+    }
+    .badge-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 6px var(--accent);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; }
+      50%      { opacity: 0.4; }
     }
     h1 {
-      font-size: clamp(2.4rem, 5vw, 3.6rem);
-      font-weight: 800; line-height: 1.1;
-      letter-spacing: -0.03em;
-      margin-bottom: 1.2rem;
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 800; line-height: 1.08;
+      letter-spacing: -0.04em;
+      margin-bottom: 1.5rem;
+    }
+    h1 .gradient {
+      background: linear-gradient(135deg, #c4b5fd 0%, #8b5cf6 50%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
     .hero-sub {
       font-size: 1.05rem; color: var(--muted);
-      max-width: 520px; margin-bottom: 2.4rem;
-      line-height: 1.7;
+      max-width: 540px; margin: 0 auto 2.5rem;
+      line-height: 1.75;
     }
-    .hero-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
     .btn {
       display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.65rem 1.4rem; border-radius: 8px;
+      padding: 0.7rem 1.6rem; border-radius: 10px;
       font-size: 0.875rem; font-weight: 600;
       text-decoration: none; transition: all 0.2s;
     }
     .btn-primary {
       background: var(--accent); color: #fff;
+      box-shadow: 0 0 24px rgba(139,92,246,0.4);
     }
-    .btn-primary:hover { background: #2563eb; }
+    .btn-primary:hover {
+      background: #7c3aed;
+      box-shadow: 0 0 32px rgba(139,92,246,0.6);
+    }
     .btn-outline {
       border: 1px solid var(--border); color: var(--muted);
+      background: var(--surface);
     }
-    .btn-outline:hover { border-color: var(--muted); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--text); }
 
-    /* ── Divider ── */
-    .divider {
-      width: 40px; height: 2px;
-      background: var(--accent); margin-bottom: 1rem;
+    /* ── Dashboard mockup ── */
+    .hero-mockup {
+      position: relative; z-index: 1;
+      max-width: 860px; margin: 4rem auto 0;
+      padding: 0 2rem;
+    }
+    .mockup-wrap {
+      position: relative;
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow:
+        0 0 0 1px rgba(139,92,246,0.15),
+        0 40px 80px rgba(0,0,0,0.6),
+        0 0 60px rgba(139,92,246,0.08);
+    }
+    .mockup-bar {
+      background: var(--surface2);
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .d1 { background: #ff5f57; }
+    .d2 { background: #febc2e; }
+    .d3 { background: #28c840; }
+    .mockup-url {
+      margin-left: 0.75rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 6px; padding: 0.2rem 1rem;
+      font-size: 0.72rem; color: var(--muted);
+      flex: 1; max-width: 300px;
+    }
+    .mockup-inner {
+      background: var(--surface);
+      padding: 1.5rem;
+      min-height: 220px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      align-items: start;
+    }
+    .mock-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px; padding: 1rem;
+    }
+    .mock-label {
+      font-size: 0.65rem; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+    }
+    .mock-val {
+      font-size: 1.3rem; font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .mock-sub { font-size: 0.65rem; color: var(--muted); margin-top: 0.2rem; }
+    .c1 { color: #a78bfa; }
+    .c2 { color: #34d399; }
+    .c3 { color: #60a5fa; }
+    .c4 { color: #f59e0b; }
+    .mockup-glow {
+      position: absolute; bottom: -1px; left: 0; right: 0; height: 80px;
+      background: linear-gradient(transparent, var(--bg));
+      z-index: 2; pointer-events: none;
     }
 
-    /* ── Section heading ── */
+    /* ── Sections ── */
+    section { padding: 6rem 0; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+
     .section-label {
-      font-size: 0.75rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.72rem; font-weight: 600;
       letter-spacing: 0.12em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 0.5rem;
+      color: var(--accent2); margin-bottom: 1rem;
+    }
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 20px; height: 1px;
+      background: var(--accent);
     }
     h2 {
-      font-size: 1.75rem; font-weight: 700;
-      letter-spacing: -0.02em; margin-bottom: 1rem;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700; letter-spacing: -0.03em;
+      margin-bottom: 1rem;
     }
     .section-intro {
-      color: var(--muted); max-width: 560px;
-      margin-bottom: 3rem; line-height: 1.7;
+      color: var(--muted); max-width: 520px;
+      margin-bottom: 3.5rem; line-height: 1.75;
+      font-size: 0.95rem;
     }
 
     /* ── About ── */
-    #about .about-grid {
-      display: grid; grid-template-columns: 1fr 1fr;
-      gap: 3rem; align-items: start;
+    .about-grid {
+      display: grid; grid-template-columns: 1.2fr 1fr;
+      gap: 4rem; align-items: start;
     }
-    .about-text p { color: var(--muted); margin-bottom: 1rem; line-height: 1.7; }
-    .about-text p:last-child { margin-bottom: 0; }
-    .about-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+    .about-text p {
+      color: var(--muted); margin-bottom: 1rem;
+      line-height: 1.8; font-size: 0.95rem;
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
     .tag {
-      padding: 0.3rem 0.8rem; border-radius: 999px;
-      background: var(--surface); border: 1px solid var(--border);
-      font-size: 0.78rem; color: var(--muted);
+      padding: 0.3rem 0.85rem; border-radius: 999px;
+      background: rgba(139,92,246,0.08);
+      border: 1px solid rgba(139,92,246,0.2);
+      font-size: 0.75rem; color: var(--accent2);
     }
-    .about-details h3 {
-      font-size: 0.8rem; font-weight: 600;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--muted); margin-bottom: 0.75rem;
+    .detail-block {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
     }
-    .detail-item {
-      display: flex; justify-content: space-between;
-      padding: 0.6rem 0;
+    .detail-block h3 {
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--muted); padding: 1rem 1.25rem 0.75rem;
       border-bottom: 1px solid var(--border);
-      font-size: 0.875rem;
     }
-    .detail-item:last-child { border-bottom: none; }
-    .detail-item span:first-child { color: var(--muted); }
-    .detail-item span:last-child { color: var(--text); font-weight: 500; }
+    .detail-row {
+      display: flex; justify-content: space-between;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+    }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-row span:first-child { color: var(--muted); }
+    .detail-row a {
+      color: var(--accent2); text-decoration: none;
+    }
+    .detail-row a:hover { color: var(--text); }
+
+    /* ── Research ── */
+    .research-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--accent);
+      border-radius: 14px; padding: 2rem;
+      position: relative; overflow: hidden;
+    }
+    .research-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg,
+        transparent, rgba(139,92,246,0.4), transparent);
+    }
+    .research-title {
+      font-size: 1rem; font-weight: 700;
+      line-height: 1.5; margin-bottom: 0.5rem;
+    }
+    .research-meta {
+      font-size: 0.78rem; color: var(--muted); margin-bottom: 1rem;
+    }
+    .research-abstract {
+      font-size: 0.875rem; color: var(--muted);
+      line-height: 1.75; margin-bottom: 1.25rem;
+    }
+    .stat-row { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 1.25rem; }
+    .stat {
+      font-size: 0.8rem; font-weight: 700;
+      color: var(--accent2);
+    }
+    .stat span { color: var(--muted); font-weight: 400; margin-left: 0.25rem; }
 
     /* ── Projects ── */
-    #projects .project-grid {
-      display: grid; gap: 1.5rem;
-    }
+    .project-grid { display: grid; gap: 1.25rem; }
     .project-card {
-      background: var(--surface);
+      background: var(--surface2);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 2rem;
-      transition: border-color 0.2s;
+      border-radius: 14px; padding: 1.75rem;
+      position: relative; overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .project-card:hover { border-color: #374151; }
+    .project-card:hover {
+      border-color: rgba(139,92,246,0.3);
+      box-shadow: 0 0 30px rgba(139,92,246,0.06);
+    }
+    .project-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg,
+        transparent, rgba(139,92,246,0.2), transparent);
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .project-card:hover::before { opacity: 1; }
     .project-top {
       display: flex; justify-content: space-between;
-      align-items: flex-start; gap: 1rem;
-      margin-bottom: 0.75rem;
+      align-items: flex-start; gap: 1rem; margin-bottom: 0.75rem;
     }
     .project-title {
-      font-size: 1.1rem; font-weight: 700;
-      letter-spacing: -0.01em;
+      font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em;
     }
-    .project-badge {
-      font-size: 0.7rem; font-weight: 600;
-      letter-spacing: 0.08em; text-transform: uppercase;
-      padding: 0.2rem 0.65rem; border-radius: 999px;
+    .badge {
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 0.25rem 0.75rem; border-radius: 999px;
       white-space: nowrap; flex-shrink: 0;
     }
-    .badge-green { background: rgba(52,211,153,0.1); color: var(--accent2); }
-    .badge-blue  { background: rgba(59,130,246,0.1); color: #60a5fa; }
+    .badge-purple {
+      background: rgba(139,92,246,0.12);
+      border: 1px solid rgba(139,92,246,0.25);
+      color: var(--accent2);
+    }
+    .badge-green {
+      background: rgba(52,211,153,0.1);
+      border: 1px solid rgba(52,211,153,0.2);
+      color: #34d399;
+    }
     .project-desc {
-      color: var(--muted); font-size: 0.9rem;
-      line-height: 1.7; margin-bottom: 1.2rem;
+      color: var(--muted); font-size: 0.875rem;
+      line-height: 1.75; margin-bottom: 1.25rem;
     }
-    .project-meta {
-      display: flex; flex-wrap: wrap; gap: 0.5rem;
-      margin-bottom: 1.2rem;
-    }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
     .meta-tag {
-      font-size: 0.75rem; color: var(--muted);
-      padding: 0.2rem 0.6rem; border-radius: 5px;
-      background: rgba(255,255,255,0.04);
+      font-size: 0.72rem; color: var(--muted);
+      padding: 0.2rem 0.65rem; border-radius: 5px;
+      background: rgba(255,255,255,0.03);
       border: 1px solid var(--border);
     }
-    .project-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .plinks { display: flex; gap: 1rem; flex-wrap: wrap; }
     .plink {
       font-size: 0.8rem; font-weight: 500;
       color: var(--muted); text-decoration: none;
       display: inline-flex; align-items: center; gap: 0.35rem;
       transition: color 0.2s;
     }
-    .plink:hover { color: var(--text); }
+    .plink:hover { color: var(--accent2); }
     .plink svg { width: 13px; height: 13px; }
 
-    /* ── Research ── */
-    #research .research-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 10px; padding: 1.75rem;
-    }
-    .research-title {
-      font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem;
-    }
-    .research-meta {
-      font-size: 0.8rem; color: var(--muted); margin-bottom: 0.75rem;
-    }
-    .research-abstract {
-      font-size: 0.875rem; color: var(--muted);
-      line-height: 1.7; margin-bottom: 1rem;
-    }
-    .research-stat {
-      display: inline-block;
-      font-size: 0.8rem; font-weight: 600;
-      color: var(--accent2); margin-right: 1.5rem;
-    }
-
     /* ── Contact ── */
-    #contact { padding-bottom: 6rem; }
-    .contact-line {
-      color: var(--muted); font-size: 0.9rem;
-      margin-bottom: 0.5rem;
+    #contact {
+      text-align: center; padding-bottom: 7rem;
     }
-    .contact-line a {
-      color: var(--text); text-decoration: none;
+    #contact .container { max-width: 520px; }
+    #contact h2 { margin-bottom: 0.75rem; }
+    #contact .section-intro { margin: 0 auto 2rem; }
+    .contact-links {
+      display: flex; gap: 1rem;
+      justify-content: center; flex-wrap: wrap;
     }
-    .contact-line a:hover { color: var(--accent); }
 
     /* ── Footer ── */
     footer {
       border-top: 1px solid var(--border);
       padding: 1.5rem 2rem;
       text-align: center;
-      font-size: 0.78rem; color: var(--muted);
+      font-size: 0.75rem; color: var(--muted);
     }
 
     /* ── Responsive ── */
     @media (max-width: 640px) {
       nav { padding: 1rem 1.25rem; }
-      .nav-links { gap: 1.25rem; }
-      .container { padding: 0 1.25rem; }
-      #about .about-grid { grid-template-columns: 1fr; gap: 2rem; }
-      .project-top { flex-direction: column; }
+      .nav-links { gap: 1.5rem; }
+      h1 { font-size: 2.2rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .mockup-inner { grid-template-columns: repeat(2,1fr); }
     }
   </style>
 </head>
-
 <body>
 
-<!-- ── Nav ─────────────────────────────────────────────────── -->
+<!-- ── Nav ────────────────────────────────────────────────── -->
 <nav>
-  <a href="#hero" class="nav-name">Nubaid Khan</a>
+  <a href="#hero" class="nav-name">nubaid<span>.</span></a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#research">Research</a></li>
@@ -257,47 +433,98 @@
   </ul>
 </nav>
 
-<!-- ── Hero ────────────────────────────────────────────────── -->
+<!-- ── Hero ───────────────────────────────────────────────── -->
 <section id="hero">
-  <div class="container">
-    <p class="hero-label">Computer Science · Economics · Machine Learning</p>
-    <h1>Building systems at the intersection of computation and economics.</h1>
+  <div class="grid-bg"></div>
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      Computer Science · Economics · Machine Learning
+    </div>
+    <h1>
+      Building systems at the<br>
+      <span class="gradient">intersection of computation<br>and economics.</span>
+    </h1>
     <p class="hero-sub">
-      I design and implement computational tools that solve real economic
-      problems — from reinforcement learning for global policy optimization
-      to causal inference engines and quantitative finance systems.
+      I design and implement computational tools that solve real
+      economic problems — from reinforcement learning for global
+      policy optimization to causal inference engines, quantitative
+      finance systems, and game theory simulators.
     </p>
-    <div class="hero-links">
+    <div class="hero-btns">
       <a href="#projects" class="btn btn-primary">View Projects</a>
-      <a href="https://github.com/nubaidkhan" target="_blank"
+      <a href="https://github.com/nkhan63957" target="_blank"
          class="btn btn-outline">GitHub</a>
       <a href="#research" class="btn btn-outline">Research</a>
     </div>
   </div>
+
+  <!-- Dashboard mockup -->
+  <div class="hero-mockup">
+    <div class="mockup-wrap">
+      <div class="mockup-bar">
+        <span class="dot d1"></span>
+        <span class="dot d2"></span>
+        <span class="dot d3"></span>
+        <span class="mockup-url">nkhan63957.github.io</span>
+      </div>
+      <div class="mockup-inner">
+        <div class="mock-card">
+          <div class="mock-label">Reward Advantage</div>
+          <div class="mock-val c1">+7.1%</div>
+          <div class="mock-sub">Bootstrap p &lt; 0.05</div>
+        </div>
+        <div class="mock-card">
+          <div class="mock-label">Welfare Gain</div>
+          <div class="mock-val c2">$18.8B</div>
+          <div class="mock-sub">At $110T world GDP</div>
+        </div>
+        <div class="mock-card">
+          <div class="mock-label">IV Surface</div>
+          <div class="mock-val c3">134</div>
+          <div class="mock-sub">Live AAPL data points</div>
+        </div>
+        <div class="mock-card">
+          <div class="mock-label">Synth Control</div>
+          <div class="mock-val c4">27.5×</div>
+          <div class="mock-sub">MSPE ratio p = 0.000</div>
+        </div>
+      </div>
+      <div class="mockup-glow"></div>
+    </div>
+  </div>
 </section>
 
-<!-- ── About ───────────────────────────────────────────────── -->
+<!-- ── About ──────────────────────────────────────────────── -->
 <section id="about">
   <div class="container">
     <p class="section-label">About</p>
-    <div class="divider"></div>
+    <h2>Background</h2>
     <div class="about-grid">
       <div class="about-text">
         <p>
-          I'm a rising senior at McLean High School in McLean, VA, 
+          I'm a rising senior at McLean High School in McLean, VA,
           pursuing the intersection of computer science and economics.
           My work focuses on building systems that make decisions —
           using reinforcement learning, causal inference, and
           quantitative methods to study how policy and markets behave.
         </p>
         <p>
-          Each project I build starts with an economic question and
-          ends with a working system: an RL agent optimizing global
-          policy, an options pricer pulling live market data, a causal
-          engine measuring minimum wage effects, a game theory simulator
+          Each project starts with an economic question and ends with
+          a working system: an RL agent optimizing global policy, an
+          options pricer pulling live market data, a causal engine
+          measuring minimum wage effects, a game theory simulator
           connecting Nash equilibria to ML explainability.
         </p>
-        <div class="about-tags">
+        <p>
+          The thread connecting everything: computation as a tool for
+          understanding economic systems — not just modeling them, but
+          building things that make decisions within them.
+        </p>
+        <div class="tag-row">
           <span class="tag">Reinforcement Learning</span>
           <span class="tag">Causal Inference</span>
           <span class="tag">Quantitative Finance</span>
@@ -306,45 +533,43 @@
           <span class="tag">Econometrics</span>
         </div>
       </div>
-      <div class="about-details">
+      <div class="detail-block">
         <h3>Details</h3>
-        <div class="detail-item">
+        <div class="detail-row">
           <span>Location</span><span>McLean, VA</span>
         </div>
-        <div class="detail-item">
+        <div class="detail-row">
           <span>School</span><span>McLean High School</span>
         </div>
-        <div class="detail-item">
+        <div class="detail-row">
           <span>Graduating</span><span>2027</span>
         </div>
-        <div class="detail-item">
-          <span>Interests</span><span>CS · Economics · ML</span>
+        <div class="detail-row">
+          <span>Focus</span><span>CS · Economics · ML</span>
         </div>
-        <div class="detail-item">
+        <div class="detail-row">
           <span>GitHub</span>
-          <span>
-            <a href="https://github.com/nubaidkhan"
-               target="_blank"
-               style="color:var(--accent);text-decoration:none;">
-              nubaidkhan
-            </a>
-          </span>
+          <span><a href="https://github.com/nkhan63957"
+                   target="_blank">nkhan63957</a></span>
+        </div>
+        <div class="detail-row">
+          <span>Research</span>
+          <span><a href="https://doi.org/10.5281/zenodo.20417087"
+                   target="_blank">Zenodo DOI</a></span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── Research ────────────────────────────────────────────── -->
+<!-- ── Research ───────────────────────────────────────────── -->
 <section id="research">
   <div class="container">
     <p class="section-label">Research</p>
-    <div class="divider"></div>
     <h2>Published Work</h2>
     <p class="section-intro">
       Original research at the intersection of reinforcement learning
-      and macroeconomic policy — peer-reviewed competition submission,
-      publicly archived.
+      and macroeconomic policy — publicly archived with a permanent DOI.
     </p>
     <div class="research-card">
       <p class="research-title">
@@ -353,51 +578,54 @@
         Not Optional, for Global Macroeconomic Policy Optimization
       </p>
       <p class="research-meta">
-        Nubaid Khan · Zenodo Preprint · May 2026 ·
+        Nubaid Khan &nbsp;·&nbsp; Zenodo Preprint &nbsp;·&nbsp;
+        May 2026 &nbsp;·&nbsp;
         Submitted: Global Research Challenge 2026 (Synthica × NSRI)
       </p>
       <p class="research-abstract">
         Crisis-conditioned deep RL framework embedding a continuous
         IsolationForest uncertainty score as a multiplicative amplifier
         within a PPO reward function. Applied to a 30-country, 24-year
-        World Bank panel. Ablation study establishes that the
-        uncertainty signal is structurally integral — removing it
-        causes performance to fall below the unconditioned baseline.
+        World Bank panel (720 observations). Ablation study establishes
+        the signal is structurally integral — removing it causes
+        performance to fall below the unconditioned baseline.
       </p>
-      <span class="research-stat">+7.1% reward advantage</span>
-      <span class="research-stat">p &lt; 0.05</span>
-      <span class="research-stat">$18.8B welfare estimate</span>
-      <br><br>
-      <div class="project-links">
+      <div class="stat-row">
+        <div class="stat">+7.1% <span>reward advantage</span></div>
+        <div class="stat">p &lt; 0.05 <span>bootstrap CI</span></div>
+        <div class="stat">$18.8B <span>welfare estimate</span></div>
+        <div class="stat">3 seeds <span>robustness ±0.004</span></div>
+      </div>
+      <div class="plinks">
         <a href="https://doi.org/10.5281/zenodo.20417087"
            target="_blank" class="plink">
           <svg fill="none" stroke="currentColor" stroke-width="2"
                viewBox="0 0 24 24">
-            <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10
-                     a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+            <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002
+                     2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
           </svg>
           Zenodo DOI
         </a>
-        <a href="https://github.com/nubaidkhan/makoto"
+        <a href="https://github.com/nkhan63957/makoto"
            target="_blank" class="plink">
           <svg fill="currentColor" viewBox="0 0 24 24">
             <path fill-rule="evenodd" clip-rule="evenodd"
-              d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425
-              2.865 8.18 6.839 9.504.5.092.682-.217.682-.483
-              0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343
-              -3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466
-              -.908-.62.069-.608.069-.608 1.003.07 1.531 1.032
-              1.531 1.032.892 1.53 2.341 1.088 2.91.832.092
-              -.647.35-1.088.636-1.338-2.22-.253-4.555-1.113
-              -4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103
-              -.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026
-              A9.564 9.564 0 0112 6.844c.85.004 1.705.115
-              2.504.337 1.909-1.296 2.747-1.027 2.747-1.027
-              .546 1.379.202 2.398.1 2.651.64.7 1.028 1.595
-              1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359
-              .309.678.92.678 1.855 0 1.338-.012 2.419-.012
-              2.747 0 .268.18.58.688.482A10.019 10.019 0
-              0022 12.017C22 6.484 17.522 2 12 2z"/>
+              d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865
+              8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237
+              -.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369
+              -1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62
+              .069-.608.069-.608 1.003.07 1.531 1.032 1.531
+              1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35
+              -1.088.636-1.338-2.22-.253-4.555-1.113-4.555
+              -4.951 0-1.093.39-1.988 1.029-2.688-.103-.253
+              -.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564
+              9.564 0 0112 6.844c.85.004 1.705.115 2.504.337
+              1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202
+              2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0
+              3.848-2.339 4.695-4.566 4.943.359.309.678.92.678
+              1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58
+              .688.482A10.019 10.019 0 0022 12.017C22 6.484
+              17.522 2 12 2z"/>
           </svg>
           GitHub
         </a>
@@ -406,16 +634,15 @@
   </div>
 </section>
 
-<!-- ── Projects ────────────────────────────────────────────── -->
+<!-- ── Projects ───────────────────────────────────────────── -->
 <section id="projects">
   <div class="container">
     <p class="section-label">Projects</p>
-    <div class="divider"></div>
     <h2>Portfolio</h2>
     <p class="section-intro">
       Four systems spanning quantitative finance, causal econometrics,
-      and computational game theory. Each project starts with a real
-      economic question and ends with a working, deployed system.
+      and computational game theory — each starting with a real
+      economic question and ending with a deployed system.
     </p>
     <div class="project-grid">
 
@@ -423,44 +650,44 @@
       <div class="project-card">
         <div class="project-top">
           <span class="project-title">MAKOTO v7.0</span>
-          <span class="project-badge badge-green">Published</span>
+          <span class="badge badge-green">Published · GRC 2026</span>
         </div>
         <p class="project-desc">
           Crisis-conditioned reinforcement learning for global
           macroeconomic policy optimization. A PPO agent whose reward
           function amplifies growth incentives during economically
-          anomalous periods — calibrated using IsolationForest anomaly
+          anomalous periods — calibrated via IsolationForest anomaly
           detection on a 30-country, 24-year World Bank panel.
-          Ablation study proves the crisis signal is structurally
-          integral, not an additive enhancement.
+          Ablation study proves the uncertainty signal is structurally
+          integral, not additive. Bootstrap 95% CI excludes zero.
         </p>
-        <div class="project-meta">
+        <div class="meta-row">
           <span class="meta-tag">Python</span>
           <span class="meta-tag">PyTorch</span>
           <span class="meta-tag">stable-baselines3</span>
+          <span class="meta-tag">PPO</span>
+          <span class="meta-tag">IsolationForest</span>
           <span class="meta-tag">World Bank API</span>
-          <span class="meta-tag">Streamlit</span>
         </div>
-        <div class="project-links">
-          <a href="https://github.com/nubaidkhan/makoto"
+        <div class="plinks">
+          <a href="https://github.com/nkhan63957/makoto"
              target="_blank" class="plink">
             <svg fill="currentColor" viewBox="0 0 24 24">
               <path fill-rule="evenodd" clip-rule="evenodd"
-                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425
-                2.865 8.18 6.839 9.504.5.092.682-.217.682
-                -.483 0-.237-.008-.868-.013-1.703-2.782.605
-                -3.369-1.343-3.369-1.343-.454-1.158-1.11
-                -1.466-1.11-1.466-.908-.62.069-.608.069-.608
-                1.003.07 1.531 1.032 1.531 1.032.892 1.53
-                2.341 1.088 2.91.832.092-.647.35-1.088.636
-                -1.338-2.22-.253-4.555-1.113-4.555-4.951
-                0-1.093.39-1.988 1.029-2.688-.103-.253-.446
-                -1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564
-                9.564 0 0112 6.844c.85.004 1.705.115 2.504.337
-                1.909-1.296 2.747-1.027 2.747-1.027.546 1.379
-                .202 2.398.1 2.651.64.7 1.028 1.595 1.028
-                2.688 0 3.848-2.339 4.695-4.566 4.943.359.309
-                .678.92.678 1.855 0 1.338-.012 2.419-.012
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865
+                8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237
+                -.008-.868-.013-1.703-2.782.605-3.369-1.343
+                -3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466
+                -.908-.62.069-.608.069-.608 1.003.07 1.531 1.032
+                1.531 1.032.892 1.53 2.341 1.088 2.91.832.092
+                -.647.35-1.088.636-1.338-2.22-.253-4.555-1.113
+                -4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103
+                -.253-.446-1.272.098-2.65 0 0 .84-.27 2.75
+                1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115
+                2.504.337 1.909-1.296 2.747-1.027 2.747-1.027
+                .546 1.379.202 2.398.1 2.651.64.7 1.028 1.595
+                1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359
+                .309.678.92.678 1.855 0 1.338-.012 2.419-.012
                 2.747 0 .268.18.58.688.482A10.019 10.019 0
                 0022 12.017C22 6.484 17.522 2 12 2z"/>
             </svg>
@@ -482,44 +709,44 @@
       <div class="project-card">
         <div class="project-top">
           <span class="project-title">Options Pricing Engine</span>
-          <span class="project-badge badge-blue">Quantitative Finance</span>
+          <span class="badge badge-purple">Quantitative Finance</span>
         </div>
         <p class="project-desc">
           Five-component quantitative finance system: analytical
-          Black-Scholes pricer with all five Greeks, Monte Carlo
-          simulation with convergence analysis, implied volatility
-          surface from live market data via Yahoo Finance,
-          multi-leg options strategy builder with P&amp;L diagrams,
-          and binomial tree pricer for American options — with
+          Black-Scholes pricer with all five Greeks and a 2D heatmap,
+          Monte Carlo GBM simulation with convergence analysis,
+          implied volatility surface from live Yahoo Finance data,
+          multi-leg strategy builder with P&amp;L diagrams, and a
+          CRR binomial tree pricer for American options with
           interactive decision tree visualization.
         </p>
-        <div class="project-meta">
+        <div class="meta-row">
           <span class="meta-tag">Python</span>
-          <span class="meta-tag">NumPy / SciPy</span>
+          <span class="meta-tag">NumPy · SciPy</span>
           <span class="meta-tag">yfinance</span>
           <span class="meta-tag">Plotly</span>
-          <span class="meta-tag">Streamlit</span>
+          <span class="meta-tag">Brent's Method</span>
+          <span class="meta-tag">CRR Binomial</span>
         </div>
-        <div class="project-links">
-          <a href="https://github.com/nubaidkhan/options-pricing-engine"
+        <div class="plinks">
+          <a href="https://github.com/nkhan63957/options-pricing-engine"
              target="_blank" class="plink">
             <svg fill="currentColor" viewBox="0 0 24 24">
               <path fill-rule="evenodd" clip-rule="evenodd"
-                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425
-                2.865 8.18 6.839 9.504.5.092.682-.217.682
-                -.483 0-.237-.008-.868-.013-1.703-2.782.605
-                -3.369-1.343-3.369-1.343-.454-1.158-1.11
-                -1.466-1.11-1.466-.908-.62.069-.608.069-.608
-                1.003.07 1.531 1.032 1.531 1.032.892 1.53
-                2.341 1.088 2.91.832.092-.647.35-1.088.636
-                -1.338-2.22-.253-4.555-1.113-4.555-4.951
-                0-1.093.39-1.988 1.029-2.688-.103-.253-.446
-                -1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564
-                9.564 0 0112 6.844c.85.004 1.705.115 2.504.337
-                1.909-1.296 2.747-1.027 2.747-1.027.546 1.379
-                .202 2.398.1 2.651.64.7 1.028 1.595 1.028
-                2.688 0 3.848-2.339 4.695-4.566 4.943.359.309
-                .678.92.678 1.855 0 1.338-.012 2.419-.012
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865
+                8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237
+                -.008-.868-.013-1.703-2.782.605-3.369-1.343
+                -3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466
+                -.908-.62.069-.608.069-.608 1.003.07 1.531 1.032
+                1.531 1.032.892 1.53 2.341 1.088 2.91.832.092
+                -.647.35-1.088.636-1.338-2.22-.253-4.555-1.113
+                -4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103
+                -.253-.446-1.272.098-2.65 0 0 .84-.27 2.75
+                1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115
+                2.504.337 1.909-1.296 2.747-1.027 2.747-1.027
+                .546 1.379.202 2.398.1 2.651.64.7 1.028 1.595
+                1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359
+                .309.678.92.678 1.855 0 1.338-.012 2.419-.012
                 2.747 0 .268.18.58.688.482A10.019 10.019 0
                 0022 12.017C22 6.484 17.522 2 12 2z"/>
             </svg>
@@ -532,43 +759,43 @@
       <div class="project-card">
         <div class="project-top">
           <span class="project-title">Causal Policy Evaluation Engine</span>
-          <span class="project-badge badge-blue">Econometrics</span>
+          <span class="badge badge-purple">Econometrics</span>
         </div>
         <p class="project-desc">
           Three gold-standard causal inference methods applied to the
-          minimum wage employment debate: Difference-in-Differences
-          replicating Card &amp; Krueger's Nobel Prize-winning design,
-          Regression Discontinuity at the federal minimum wage threshold,
-          and Synthetic Control building a counterfactual California from
-          18 donor states. Applied to a 50-state panel (1990–2023).
+          minimum wage employment debate across a 50-state panel
+          (1990–2023): Difference-in-Differences replicating Card &amp;
+          Krueger's Nobel Prize-winning design, Regression Discontinuity
+          at the federal threshold with bandwidth sensitivity analysis,
+          and Synthetic Control building a counterfactual California
+          from 18 donor states (MSPE ratio 27.5×, pseudo p = 0.000).
         </p>
-        <div class="project-meta">
+        <div class="meta-row">
           <span class="meta-tag">Python</span>
           <span class="meta-tag">statsmodels</span>
-          <span class="meta-tag">SciPy</span>
-          <span class="meta-tag">Panel Econometrics</span>
-          <span class="meta-tag">Streamlit</span>
+          <span class="meta-tag">DiD · TWFE</span>
+          <span class="meta-tag">Regression Discontinuity</span>
+          <span class="meta-tag">Synthetic Control</span>
         </div>
-        <div class="project-links">
-          <a href="https://github.com/nubaidkhan/causal-policy-evaluation"
+        <div class="plinks">
+          <a href="https://github.com/nkhan63957/causal-policy-evaluation"
              target="_blank" class="plink">
             <svg fill="currentColor" viewBox="0 0 24 24">
               <path fill-rule="evenodd" clip-rule="evenodd"
-                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425
-                2.865 8.18 6.839 9.504.5.092.682-.217.682
-                -.483 0-.237-.008-.868-.013-1.703-2.782.605
-                -3.369-1.343-3.369-1.343-.454-1.158-1.11
-                -1.466-1.11-1.466-.908-.62.069-.608.069-.608
-                1.003.07 1.531 1.032 1.531 1.032.892 1.53
-                2.341 1.088 2.91.832.092-.647.35-1.088.636
-                -1.338-2.22-.253-4.555-1.113-4.555-4.951
-                0-1.093.39-1.988 1.029-2.688-.103-.253-.446
-                -1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564
-                9.564 0 0112 6.844c.85.004 1.705.115 2.504.337
-                1.909-1.296 2.747-1.027 2.747-1.027.546 1.379
-                .202 2.398.1 2.651.64.7 1.028 1.595 1.028
-                2.688 0 3.848-2.339 4.695-4.566 4.943.359.309
-                .678.92.678 1.855 0 1.338-.012 2.419-.012
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865
+                8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237
+                -.008-.868-.013-1.703-2.782.605-3.369-1.343
+                -3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466
+                -.908-.62.069-.608.069-.608 1.003.07 1.531 1.032
+                1.531 1.032.892 1.53 2.341 1.088 2.91.832.092
+                -.647.35-1.088.636-1.338-2.22-.253-4.555-1.113
+                -4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103
+                -.253-.446-1.272.098-2.65 0 0 .84-.27 2.75
+                1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115
+                2.504.337 1.909-1.296 2.747-1.027 2.747-1.027
+                .546 1.379.202 2.398.1 2.651.64.7 1.028 1.595
+                1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359
+                .309.678.92.678 1.855 0 1.338-.012 2.419-.012
                 2.747 0 .268.18.58.688.482A10.019 10.019 0
                 0022 12.017C22 6.484 17.522 2 12 2z"/>
             </svg>
@@ -581,43 +808,45 @@
       <div class="project-card">
         <div class="project-top">
           <span class="project-title">Game Theory Simulator</span>
-          <span class="project-badge badge-blue">Computational Economics</span>
+          <span class="badge badge-purple">Computational Economics</span>
         </div>
         <p class="project-desc">
-          Eight-module computational game theory system: Nash equilibrium
-          solver (pure, mixed, correlated via LP), evolutionary replicator
-          dynamics with simplex phase portraits, Shapley value calculator
-          with explicit SHAP bridge, network public goods games across five
-          topologies, Quantal Response Equilibrium, VCG mechanism design,
+          Eight-module computational game theory system connecting
+          four Nobel Prize results: Nash equilibrium solver with
+          correlated equilibrium via LP (Aumann 2005), evolutionary
+          replicator dynamics with simplex phase portraits, Shapley
+          value calculator with explicit SHAP bridge (Shapley 2012),
+          VCG mechanism design (Hurwicz 2007), network public goods
+          games across five topologies, Quantal Response Equilibrium,
           and multi-agent RL extending MAKOTO to competitive settings.
         </p>
-        <div class="project-meta">
+        <div class="meta-row">
           <span class="meta-tag">Python</span>
           <span class="meta-tag">NetworkX</span>
-          <span class="meta-tag">SciPy LP</span>
+          <span class="meta-tag">LP · Nash · QRE</span>
+          <span class="meta-tag">Replicator Dynamics</span>
+          <span class="meta-tag">VCG Mechanism</span>
           <span class="meta-tag">Gradient Ascent RL</span>
-          <span class="meta-tag">Streamlit</span>
         </div>
-        <div class="project-links">
-          <a href="https://github.com/nubaidkhan/game-theory-simulator"
+        <div class="plinks">
+          <a href="https://github.com/nkhan63957/game-theory-simulator"
              target="_blank" class="plink">
             <svg fill="currentColor" viewBox="0 0 24 24">
               <path fill-rule="evenodd" clip-rule="evenodd"
-                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425
-                2.865 8.18 6.839 9.504.5.092.682-.217.682
-                -.483 0-.237-.008-.868-.013-1.703-2.782.605
-                -3.369-1.343-3.369-1.343-.454-1.158-1.11
-                -1.466-1.11-1.466-.908-.62.069-.608.069-.608
-                1.003.07 1.531 1.032 1.531 1.032.892 1.53
-                2.341 1.088 2.91.832.092-.647.35-1.088.636
-                -1.338-2.22-.253-4.555-1.113-4.555-4.951
-                0-1.093.39-1.988 1.029-2.688-.103-.253-.446
-                -1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564
-                9.564 0 0112 6.844c.85.004 1.705.115 2.504.337
-                1.909-1.296 2.747-1.027 2.747-1.027.546 1.379
-                .202 2.398.1 2.651.64.7 1.028 1.595 1.028
-                2.688 0 3.848-2.339 4.695-4.566 4.943.359.309
-                .678.92.678 1.855 0 1.338-.012 2.419-.012
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865
+                8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237
+                -.008-.868-.013-1.703-2.782.605-3.369-1.343
+                -3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466
+                -.908-.62.069-.608.069-.608 1.003.07 1.531 1.032
+                1.531 1.032.892 1.53 2.341 1.088 2.91.832.092
+                -.647.35-1.088.636-1.338-2.22-.253-4.555-1.113
+                -4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103
+                -.253-.446-1.272.098-2.65 0 0 .84-.27 2.75
+                1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115
+                2.504.337 1.909-1.296 2.747-1.027 2.747-1.027
+                .546 1.379.202 2.398.1 2.651.64.7 1.028 1.595
+                1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359
+                .309.678.92.678 1.855 0 1.338-.012 2.419-.012
                 2.747 0 .268.18.58.688.482A10.019 10.019 0
                 0022 12.017C22 6.484 17.522 2 12 2z"/>
             </svg>
@@ -630,31 +859,25 @@
   </div>
 </section>
 
-<!-- ── Contact ──────────────────────────────────────────────── -->
+<!-- ── Contact ─────────────────────────────────────────────── -->
 <section id="contact">
   <div class="container">
     <p class="section-label">Contact</p>
-    <div class="divider"></div>
     <h2>Get in touch</h2>
     <p class="section-intro">
-      Open to research conversations, collaboration, and feedback.
+      Open to research conversations, collaboration, and feedback
+      on any of the projects above.
     </p>
-    <p class="contact-line">
-      GitHub —
-      <a href="https://github.com/nubaidkhan" target="_blank">
-        github.com/nubaidkhan
-      </a>
-    </p>
-    <p class="contact-line">
-      Research —
-      <a href="https://doi.org/10.5281/zenodo.20417087" target="_blank">
-        doi.org/10.5281/zenodo.20417087
-      </a>
-    </p>
+    <div class="contact-links">
+      <a href="https://github.com/nkhan63957"
+         target="_blank" class="btn btn-outline">GitHub</a>
+      <a href="https://doi.org/10.5281/zenodo.20417087"
+         target="_blank" class="btn btn-outline">Research (Zenodo)</a>
+    </div>
   </div>
 </section>
 
-<!-- ── Footer ───────────────────────────────────────────────── -->
+<!-- ── Footer ─────────────────────────────────────────────── -->
 <footer>
   Nubaid Khan · McLean, VA · 2026
 </footer>
