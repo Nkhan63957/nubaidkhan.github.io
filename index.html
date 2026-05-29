@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nubaid Khan</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #0a0e17;
+      --surface: #111827;
+      --border:  #1f2937;
+      --text:    #f3f4f6;
+      --muted:   #6b7280;
+      --accent:  #3b82f6;
+      --accent2: #34d399;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.1rem 2.5rem;
+      background: rgba(10, 14, 23, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-name {
+      font-weight: 700; font-size: 1rem;
+      color: var(--text); text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.875rem; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── Sections ── */
+    section { padding: 5rem 0; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding-top: 5rem;
+    }
+    .hero-label {
+      font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.2rem;
+    }
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 800; line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.2rem;
+    }
+    .hero-sub {
+      font-size: 1.05rem; color: var(--muted);
+      max-width: 520px; margin-bottom: 2.4rem;
+      line-height: 1.7;
+    }
+    .hero-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.65rem 1.4rem; border-radius: 8px;
+      font-size: 0.875rem; font-weight: 600;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+    }
+    .btn-primary:hover { background: #2563eb; }
+    .btn-outline {
+      border: 1px solid var(--border); color: var(--muted);
+    }
+    .btn-outline:hover { border-color: var(--muted); color: var(--text); }
+
+    /* ── Divider ── */
+    .divider {
+      width: 40px; height: 2px;
+      background: var(--accent); margin-bottom: 1rem;
+    }
+
+    /* ── Section heading ── */
+    .section-label {
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.5rem;
+    }
+    h2 {
+      font-size: 1.75rem; font-weight: 700;
+      letter-spacing: -0.02em; margin-bottom: 1rem;
+    }
+    .section-intro {
+      color: var(--muted); max-width: 560px;
+      margin-bottom: 3rem; line-height: 1.7;
+    }
+
+    /* ── About ── */
+    #about .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: start;
+    }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; line-height: 1.7; }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+    .tag {
+      padding: 0.3rem 0.8rem; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: 0.78rem; color: var(--muted);
+    }
+    .about-details h3 {
+      font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 0.75rem;
+    }
+    .detail-item {
+      display: flex; justify-content: space-between;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.875rem;
+    }
+    .detail-item:last-child { border-bottom: none; }
+    .detail-item span:first-child { color: var(--muted); }
+    .detail-item span:last-child { color: var(--text); font-weight: 500; }
+
+    /* ── Projects ── */
+    #projects .project-grid {
+      display: grid; gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      transition: border-color 0.2s;
+    }
+    .project-card:hover { border-color: #374151; }
+    .project-top {
+      display: flex; justify-content: space-between;
+      align-items: flex-start; gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .project-title {
+      font-size: 1.1rem; font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .project-badge {
+      font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.2rem 0.65rem; border-radius: 999px;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .badge-green { background: rgba(52,211,153,0.1); color: var(--accent2); }
+    .badge-blue  { background: rgba(59,130,246,0.1); color: #60a5fa; }
+    .project-desc {
+      color: var(--muted); font-size: 0.9rem;
+      line-height: 1.7; margin-bottom: 1.2rem;
+    }
+    .project-meta {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin-bottom: 1.2rem;
+    }
+    .meta-tag {
+      font-size: 0.75rem; color: var(--muted);
+      padding: 0.2rem 0.6rem; border-radius: 5px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+    }
+    .project-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .plink {
+      font-size: 0.8rem; font-weight: 500;
+      color: var(--muted); text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      transition: color 0.2s;
+    }
+    .plink:hover { color: var(--text); }
+    .plink svg { width: 13px; height: 13px; }
+
+    /* ── Research ── */
+    #research .research-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px; padding: 1.75rem;
+    }
+    .research-title {
+      font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem;
+    }
+    .research-meta {
+      font-size: 0.8rem; color: var(--muted); margin-bottom: 0.75rem;
+    }
+    .research-abstract {
+      font-size: 0.875rem; color: var(--muted);
+      line-height: 1.7; margin-bottom: 1rem;
+    }
+    .research-stat {
+      display: inline-block;
+      font-size: 0.8rem; font-weight: 600;
+      color: var(--accent2); margin-right: 1.5rem;
+    }
+
+    /* ── Contact ── */
+    #contact { padding-bottom: 6rem; }
+    .contact-line {
+      color: var(--muted); font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+    .contact-line a {
+      color: var(--text); text-decoration: none;
+    }
+    .contact-line a:hover { color: var(--accent); }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      text-align: center;
+      font-size: 0.78rem; color: var(--muted);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { gap: 1.25rem; }
+      .container { padding: 0 1.25rem; }
+      #about .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .project-top { flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ── Nav ─────────────────────────────────────────────────── -->
+<nav>
+  <a href="#hero" class="nav-name">Nubaid Khan</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── Hero ────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="container">
+    <p class="hero-label">Computer Science · Economics · Machine Learning</p>
+    <h1>Building systems at the intersection of computation and economics.</h1>
+    <p class="hero-sub">
+      I design and implement computational tools that solve real economic
+      problems — from reinforcement learning for global policy optimization
+      to causal inference engines and quantitative finance systems.
+    </p>
+    <div class="hero-links">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="https://github.com/nubaidkhan" target="_blank"
+         class="btn btn-outline">GitHub</a>
+      <a href="#research" class="btn btn-outline">Research</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── About ───────────────────────────────────────────────── -->
+<section id="about">
+  <div class="container">
+    <p class="section-label">About</p>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I'm a rising senior at McLean High School in McLean, VA, 
+          pursuing the intersection of computer science and economics.
+          My work focuses on building systems that make decisions —
+          using reinforcement learning, causal inference, and
+          quantitative methods to study how policy and markets behave.
+        </p>
+        <p>
+          Each project I build starts with an economic question and
+          ends with a working system: an RL agent optimizing global
+          policy, an options pricer pulling live market data, a causal
+          engine measuring minimum wage effects, a game theory simulator
+          connecting Nash equilibria to ML explainability.
+        </p>
+        <div class="about-tags">
+          <span class="tag">Reinforcement Learning</span>
+          <span class="tag">Causal Inference</span>
+          <span class="tag">Quantitative Finance</span>
+          <span class="tag">Game Theory</span>
+          <span class="tag">Python</span>
+          <span class="tag">Econometrics</span>
+        </div>
+      </div>
+      <div class="about-details">
+        <h3>Details</h3>
+        <div class="detail-item">
+          <span>Location</span><span>McLean, VA</span>
+        </div>
+        <div class="detail-item">
+          <span>School</span><span>McLean High School</span>
+        </div>
+        <div class="detail-item">
+          <span>Graduating</span><span>2027</span>
+        </div>
+        <div class="detail-item">
+          <span>Interests</span><span>CS · Economics · ML</span>
+        </div>
+        <div class="detail-item">
+          <span>GitHub</span>
+          <span>
+            <a href="https://github.com/nubaidkhan"
+               target="_blank"
+               style="color:var(--accent);text-decoration:none;">
+              nubaidkhan
+            </a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Research ────────────────────────────────────────────── -->
+<section id="research">
+  <div class="container">
+    <p class="section-label">Research</p>
+    <div class="divider"></div>
+    <h2>Published Work</h2>
+    <p class="section-intro">
+      Original research at the intersection of reinforcement learning
+      and macroeconomic policy — peer-reviewed competition submission,
+      publicly archived.
+    </p>
+    <div class="research-card">
+      <p class="research-title">
+        MAKOTO: A Crisis-Conditioned Reinforcement Learning Framework
+        Demonstrates That Uncertainty-Aware Reward Design Is Necessary,
+        Not Optional, for Global Macroeconomic Policy Optimization
+      </p>
+      <p class="research-meta">
+        Nubaid Khan · Zenodo Preprint · May 2026 ·
+        Submitted: Global Research Challenge 2026 (Synthica × NSRI)
+      </p>
+      <p class="research-abstract">
+        Crisis-conditioned deep RL framework embedding a continuous
+        IsolationForest uncertainty score as a multiplicative amplifier
+        within a PPO reward function. Applied to a 30-country, 24-year
+        World Bank panel. Ablation study establishes that the
+        uncertainty signal is structurally integral — removing it
+        causes performance to fall below the unconditioned baseline.
+      </p>
+      <span class="research-stat">+7.1% reward advantage</span>
+      <span class="research-stat">p &lt; 0.05</span>
+      <span class="research-stat">$18.8B welfare estimate</span>
+      <br><br>
+      <div class="project-links">
+        <a href="https://doi.org/10.5281/zenodo.20417087"
+           target="_blank" class="plink">
+          <svg fill="none" stroke="currentColor" stroke-width="2"
+               viewBox="0 0 24 24">
+            <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10
+                     a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+          </svg>
+          Zenodo DOI
+        </a>
+        <a href="https://github.com/nubaidkhan/makoto"
+           target="_blank" class="plink">
+          <svg fill="currentColor" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+              d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425
+              2.865 8.18 6.839 9.504.5.092.682-.217.682-.483
+              0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343
+              -3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466
+              -.908-.62.069-.608.069-.608 1.003.07 1.531 1.032
+              1.531 1.032.892 1.53 2.341 1.088 2.91.832.092
+              -.647.35-1.088.636-1.338-2.22-.253-4.555-1.113
+              -4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103
+              -.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026
+              A9.564 9.564 0 0112 6.844c.85.004 1.705.115
+              2.504.337 1.909-1.296 2.747-1.027 2.747-1.027
+              .546 1.379.202 2.398.1 2.651.64.7 1.028 1.595
+              1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359
+              .309.678.92.678 1.855 0 1.338-.012 2.419-.012
+              2.747 0 .268.18.58.688.482A10.019 10.019 0
+              0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Projects ────────────────────────────────────────────── -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label">Projects</p>
+    <div class="divider"></div>
+    <h2>Portfolio</h2>
+    <p class="section-intro">
+      Four systems spanning quantitative finance, causal econometrics,
+      and computational game theory. Each project starts with a real
+      economic question and ends with a working, deployed system.
+    </p>
+    <div class="project-grid">
+
+      <!-- MAKOTO -->
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-title">MAKOTO v7.0</span>
+          <span class="project-badge badge-green">Published</span>
+        </div>
+        <p class="project-desc">
+          Crisis-conditioned reinforcement learning for global
+          macroeconomic policy optimization. A PPO agent whose reward
+          function amplifies growth incentives during economically
+          anomalous periods — calibrated using IsolationForest anomaly
+          detection on a 30-country, 24-year World Bank panel.
+          Ablation study proves the crisis signal is structurally
+          integral, not an additive enhancement.
+        </p>
+        <div class="project-meta">
+          <span class="meta-tag">Python</span>
+          <span class="meta-tag">PyTorch</span>
+          <span class="meta-tag">stable-baselines3</span>
+          <span class="meta-tag">World Bank API</span>
+          <span class="meta-tag">Streamlit</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/nubaidkhan/makoto"
+             target="_blank" class="plink">
+            <svg fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425
+                2.865 8.18 6.839 9.504.5.092.682-.217.682
+                -.483 0-.237-.008-.868-.013-1.703-2.782.605
+                -3.369-1.343-3.369-1.343-.454-1.158-1.11
+                -1.466-1.11-1.466-.908-.62.069-.608.069-.608
+                1.003.07 1.531 1.032 1.531 1.032.892 1.53
+                2.341 1.088 2.91.832.092-.647.35-1.088.636
+                -1.338-2.22-.253-4.555-1.113-4.555-4.951
+                0-1.093.39-1.988 1.029-2.688-.103-.253-.446
+                -1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564
+                9.564 0 0112 6.844c.85.004 1.705.115 2.504.337
+                1.909-1.296 2.747-1.027 2.747-1.027.546 1.379
+                .202 2.398.1 2.651.64.7 1.028 1.595 1.028
+                2.688 0 3.848-2.339 4.695-4.566 4.943.359.309
+                .678.92.678 1.855 0 1.338-.012 2.419-.012
+                2.747 0 .268.18.58.688.482A10.019 10.019 0
+                0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            GitHub
+          </a>
+          <a href="https://doi.org/10.5281/zenodo.20417087"
+             target="_blank" class="plink">
+            <svg fill="none" stroke="currentColor" stroke-width="2"
+                 viewBox="0 0 24 24">
+              <path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002
+                       2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+            </svg>
+            Zenodo DOI
+          </a>
+        </div>
+      </div>
+
+      <!-- Options Pricing Engine -->
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-title">Options Pricing Engine</span>
+          <span class="project-badge badge-blue">Quantitative Finance</span>
+        </div>
+        <p class="project-desc">
+          Five-component quantitative finance system: analytical
+          Black-Scholes pricer with all five Greeks, Monte Carlo
+          simulation with convergence analysis, implied volatility
+          surface from live market data via Yahoo Finance,
+          multi-leg options strategy builder with P&amp;L diagrams,
+          and binomial tree pricer for American options — with
+          interactive decision tree visualization.
+        </p>
+        <div class="project-meta">
+          <span class="meta-tag">Python</span>
+          <span class="meta-tag">NumPy / SciPy</span>
+          <span class="meta-tag">yfinance</span>
+          <span class="meta-tag">Plotly</span>
+          <span class="meta-tag">Streamlit</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/nubaidkhan/options-pricing-engine"
+             target="_blank" class="plink">
+            <svg fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425
+                2.865 8.18 6.839 9.504.5.092.682-.217.682
+                -.483 0-.237-.008-.868-.013-1.703-2.782.605
+                -3.369-1.343-3.369-1.343-.454-1.158-1.11
+                -1.466-1.11-1.466-.908-.62.069-.608.069-.608
+                1.003.07 1.531 1.032 1.531 1.032.892 1.53
+                2.341 1.088 2.91.832.092-.647.35-1.088.636
+                -1.338-2.22-.253-4.555-1.113-4.555-4.951
+                0-1.093.39-1.988 1.029-2.688-.103-.253-.446
+                -1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564
+                9.564 0 0112 6.844c.85.004 1.705.115 2.504.337
+                1.909-1.296 2.747-1.027 2.747-1.027.546 1.379
+                .202 2.398.1 2.651.64.7 1.028 1.595 1.028
+                2.688 0 3.848-2.339 4.695-4.566 4.943.359.309
+                .678.92.678 1.855 0 1.338-.012 2.419-.012
+                2.747 0 .268.18.58.688.482A10.019 10.019 0
+                0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Causal Policy Evaluation -->
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-title">Causal Policy Evaluation Engine</span>
+          <span class="project-badge badge-blue">Econometrics</span>
+        </div>
+        <p class="project-desc">
+          Three gold-standard causal inference methods applied to the
+          minimum wage employment debate: Difference-in-Differences
+          replicating Card &amp; Krueger's Nobel Prize-winning design,
+          Regression Discontinuity at the federal minimum wage threshold,
+          and Synthetic Control building a counterfactual California from
+          18 donor states. Applied to a 50-state panel (1990–2023).
+        </p>
+        <div class="project-meta">
+          <span class="meta-tag">Python</span>
+          <span class="meta-tag">statsmodels</span>
+          <span class="meta-tag">SciPy</span>
+          <span class="meta-tag">Panel Econometrics</span>
+          <span class="meta-tag">Streamlit</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/nubaidkhan/causal-policy-evaluation"
+             target="_blank" class="plink">
+            <svg fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425
+                2.865 8.18 6.839 9.504.5.092.682-.217.682
+                -.483 0-.237-.008-.868-.013-1.703-2.782.605
+                -3.369-1.343-3.369-1.343-.454-1.158-1.11
+                -1.466-1.11-1.466-.908-.62.069-.608.069-.608
+                1.003.07 1.531 1.032 1.531 1.032.892 1.53
+                2.341 1.088 2.91.832.092-.647.35-1.088.636
+                -1.338-2.22-.253-4.555-1.113-4.555-4.951
+                0-1.093.39-1.988 1.029-2.688-.103-.253-.446
+                -1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564
+                9.564 0 0112 6.844c.85.004 1.705.115 2.504.337
+                1.909-1.296 2.747-1.027 2.747-1.027.546 1.379
+                .202 2.398.1 2.651.64.7 1.028 1.595 1.028
+                2.688 0 3.848-2.339 4.695-4.566 4.943.359.309
+                .678.92.678 1.855 0 1.338-.012 2.419-.012
+                2.747 0 .268.18.58.688.482A10.019 10.019 0
+                0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Game Theory Simulator -->
+      <div class="project-card">
+        <div class="project-top">
+          <span class="project-title">Game Theory Simulator</span>
+          <span class="project-badge badge-blue">Computational Economics</span>
+        </div>
+        <p class="project-desc">
+          Eight-module computational game theory system: Nash equilibrium
+          solver (pure, mixed, correlated via LP), evolutionary replicator
+          dynamics with simplex phase portraits, Shapley value calculator
+          with explicit SHAP bridge, network public goods games across five
+          topologies, Quantal Response Equilibrium, VCG mechanism design,
+          and multi-agent RL extending MAKOTO to competitive settings.
+        </p>
+        <div class="project-meta">
+          <span class="meta-tag">Python</span>
+          <span class="meta-tag">NetworkX</span>
+          <span class="meta-tag">SciPy LP</span>
+          <span class="meta-tag">Gradient Ascent RL</span>
+          <span class="meta-tag">Streamlit</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/nubaidkhan/game-theory-simulator"
+             target="_blank" class="plink">
+            <svg fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425
+                2.865 8.18 6.839 9.504.5.092.682-.217.682
+                -.483 0-.237-.008-.868-.013-1.703-2.782.605
+                -3.369-1.343-3.369-1.343-.454-1.158-1.11
+                -1.466-1.11-1.466-.908-.62.069-.608.069-.608
+                1.003.07 1.531 1.032 1.531 1.032.892 1.53
+                2.341 1.088 2.91.832.092-.647.35-1.088.636
+                -1.338-2.22-.253-4.555-1.113-4.555-4.951
+                0-1.093.39-1.988 1.029-2.688-.103-.253-.446
+                -1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564
+                9.564 0 0112 6.844c.85.004 1.705.115 2.504.337
+                1.909-1.296 2.747-1.027 2.747-1.027.546 1.379
+                .202 2.398.1 2.651.64.7 1.028 1.595 1.028
+                2.688 0 3.848-2.339 4.695-4.566 4.943.359.309
+                .678.92.678 1.855 0 1.338-.012 2.419-.012
+                2.747 0 .268.18.58.688.482A10.019 10.019 0
+                0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── Contact ──────────────────────────────────────────────── -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Contact</p>
+    <div class="divider"></div>
+    <h2>Get in touch</h2>
+    <p class="section-intro">
+      Open to research conversations, collaboration, and feedback.
+    </p>
+    <p class="contact-line">
+      GitHub —
+      <a href="https://github.com/nubaidkhan" target="_blank">
+        github.com/nubaidkhan
+      </a>
+    </p>
+    <p class="contact-line">
+      Research —
+      <a href="https://doi.org/10.5281/zenodo.20417087" target="_blank">
+        doi.org/10.5281/zenodo.20417087
+      </a>
+    </p>
+  </div>
+</section>
+
+<!-- ── Footer ───────────────────────────────────────────────── -->
+<footer>
+  Nubaid Khan · McLean, VA · 2026
+</footer>
+
+</body>
+</html>
